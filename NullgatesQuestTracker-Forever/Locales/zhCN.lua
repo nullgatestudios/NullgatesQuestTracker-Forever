@@ -110,6 +110,7 @@ ns.RegisterLanguagePack("zhCN", "简体中文", {
     ["Shared quest with party."] = "已与队伍共享任务。",
     ["Turn-In"] = "交任务",
     ["No map coordinates found for %s."] = "未找到%s的地图坐标。",
+    ["The game blocked auto-share; share quests with the tracker's Share button instead."] = "游戏阻止了自动共享；请使用追踪器的共享按钮共享任务。",
     ["Waypoint"] = "路点",
     ["Waypoint (%.1f, %.1f)"] = "路点（%.1f, %.1f）",
     ["No custom waypoints are currently set."] = "当前没有自定义路点。",

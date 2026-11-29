@@ -136,6 +136,7 @@ ns.RegisterLanguagePack("enUS", "English", {
     -- Modules/WayfinderModule.lua
     ["Turn-In"] = true,
     ["No map coordinates found for %s."] = true,
+    ["The game blocked auto-share; share quests with the tracker's Share button instead."] = true,
     ["Waypoint"] = true,
     ["Waypoint (%.1f, %.1f)"] = true,
     ["No custom waypoints are currently set."] = true,

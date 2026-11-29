@@ -104,6 +104,7 @@ ns.RegisterLanguagePack("deDE", "Deutsch", {
     ["Shared quest with party."] = "Quest mit der Gruppe geteilt.",
     ["Turn-In"] = "Abgabe",
     ["No map coordinates found for %s."] = "Keine Kartenkoordinaten für %s gefunden.",
+    ["The game blocked auto-share; share quests with the tracker's Share button instead."] = "Das Spiel hat das automatische Teilen blockiert; teile Quests stattdessen mit der Teilen-Schaltfläche des Trackers.",
     ["Waypoint"] = "Wegpunkt",
     ["Waypoint (%.1f, %.1f)"] = "Wegpunkt (%.1f, %.1f)",
     ["No custom waypoints are currently set."] = "Es sind keine eigenen Wegpunkte gesetzt.",

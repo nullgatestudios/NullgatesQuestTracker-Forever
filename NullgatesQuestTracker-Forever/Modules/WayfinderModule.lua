@@ -1194,6 +1194,16 @@ local function GetQuestObjectiveLocation(questID, destMapID)
     return wx, wy, uiMapID
 end
 
+local noCoordsQuestID = nil
+-- Re-aims at the active quest after a burst of quest log / zone events
+local retargetPending = false
+local function RunPendingRetarget()
+    retargetPending = false
+    if ns.activeQuestID and not ns.waypointExplicitlyCleared then
+        WayfinderModule:SetQuestTarget(ns.activeQuestID, true)
+    end
+end
+
 function WayfinderModule:SetQuestTarget(questID, skipTrackerUpdate, force)
     if currentTarget.isCustom and not force then
         return
@@ -1239,6 +1249,7 @@ function WayfinderModule:SetQuestTarget(questID, skipTrackerUpdate, force)
     end
 
     if wx and wy and uiMapID then
+        noCoordsQuestID = nil
         currentTarget.hasTarget = true
         currentTarget.questID = questID
         currentTarget.uiMapID = uiMapID
@@ -1292,7 +1303,11 @@ function WayfinderModule:SetQuestTarget(questID, skipTrackerUpdate, force)
         arrivalTimer = 0
         InvalidateTargetWorldCache()
         self:UpdateFrameVisibility()
-        Print(string_format(L["No map coordinates found for %s."], "|cffffffff" .. title .. "|r"))
+        -- Said once per quest, not again on every quest log update
+        if noCoordsQuestID ~= questID then
+            noCoordsQuestID = questID
+            Print(string_format(L["No map coordinates found for %s."], "|cffffffff" .. title .. "|r"))
+        end
     end
 
     if not skipTrackerUpdate and ns.StandaloneTracker and ns.StandaloneTracker.UpdateTracker then
@@ -3479,8 +3494,10 @@ function WayfinderModule:Initialize()
                 end
             end
         elseif event == "QUEST_LOG_UPDATE" or event == "ZONE_CHANGED_NEW_AREA" or event == "ZONE_CHANGED" or event == "PLAYER_ENTERING_WORLD" then
-            if ns.activeQuestID and not ns.waypointExplicitlyCleared then
-                WayfinderModule:SetQuestTarget(ns.activeQuestID, true)
+            -- QUEST_LOG_UPDATE comes in bursts (item loads, quest selection): re-aim once per burst
+            if ns.activeQuestID and not ns.waypointExplicitlyCleared and not retargetPending then
+                retargetPending = true
+                C_Timer.After(0.25, RunPendingRetarget)
             end
         end
     end)

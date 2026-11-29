@@ -2,6 +2,19 @@
 
 All notable changes to **Nullgate's Quest Tracker - Forever** (formerly **Bleakfiber's Quest Tracker - Forever**) are documented below.
 
+## [1.3.10] - 2026-11-29
+
+### Fixed
+
+- **Less stutter when you hover quests.** Hovering a quest whose rewards were still loading from the server read the rewards again and again, and each read redrew the whole tracker. It now reads them at most once a second until they arrive.
+- **Less work on every quest log update.** The Wayfinder re-aims at your active quest once per burst of updates instead of once per update, and the bag check for quest items does less work on each redraw.
+- **"No map coordinates found" is said once per quest**, not again on every quest log update.
+- **Auto-share no longer causes "action blocked" errors.** The game only lets addons share a quest during a click, so quests you accept are now shared on your next click in the game world. If the game still blocks it, auto-share stops for that session and tells you once.
+
+### Good to know
+
+- With auto-share on, a newly accepted quest reaches your party when you next click in the game world (moving the camera with the mouse counts). The **Share** button on a quest still shares right away.
+
 ## [1.3.9] - 2026-11-25
 
 ### Fixed

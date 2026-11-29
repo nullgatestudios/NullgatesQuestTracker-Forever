@@ -1485,8 +1485,11 @@ end
 
 local function GetQuestRewards(questID, questLogIndex)
     if not questID then return nil end
-    if questRewardsCache[questID] then
-        return questRewardsCache[questID]
+    local cached = questRewardsCache[questID]
+    -- Rewards still loading from the server are read again at most once a second: reading
+    -- selects the quest, which fires QUEST_LOG_UPDATE and redraws the tracker under the mouse
+    if cached and (not cached.loadingUntil or GetTime() < cached.loadingUntil) then
+        return cached
     end
 
     questLogIndex = questLogIndex or API.GetLogIndexForQuestID(questID)
@@ -1560,10 +1563,11 @@ local function GetQuestRewards(questID, questLogIndex)
     rewards.hasRewards = (rewards.xp > 0) or (rewards.money > 0) or (rewards.honor > 0) or rewards.spell ~= nil
         or (#rewards.items > 0) or (#rewards.choices > 0)
 
-    -- Only cache once item names/links have arrived from the server
-    if numRewards <= #rewards.items and numChoices <= #rewards.choices then
-        questRewardsCache[questID] = rewards
+    -- Item names/links not yet arrived from the server: keep this copy for a second, then read again
+    if numRewards > #rewards.items or numChoices > #rewards.choices then
+        rewards.loadingUntil = GetTime() + 1
     end
+    questRewardsCache[questID] = rewards
     return rewards
 end
 ns.GetQuestRewards = GetQuestRewards
@@ -2186,7 +2190,8 @@ local function UpdateBagQuestItemsCache()
                 -- Only items with an On-Use effect qualify (no passive loot such as hides or ores)
                 if spellName and spellName ~= "" and (classID == questClass or classID == 0 or classID == 15) then
                     local itemName = hyperlink:match("%[(.-)%]")
-                    local data = { link = hyperlink, icon = icon, count = stackCount, name = itemName, itemID = itemID }
+                    local data = { link = hyperlink, icon = icon, count = stackCount, name = itemName, itemID = itemID,
+                        nameLower = itemName and string_lower(itemName) or nil }
                     if itemName and itemName ~= "" then
                         bagQuestItemsCache[string_lower(itemName)] = data
                     end
@@ -2229,7 +2234,7 @@ local function FindRelatedItemInBags(rememberedName)
     end
     if n == 0 then return nil end
     for _, data in pairs(bagQuestItemsCache) do
-        local name = data.name and string_lower(data.name)
+        local name = data.nameLower
         if name then
             local matched = true
             for i = 1, n do
@@ -2261,7 +2266,7 @@ local function FindQuestItemInBags(questTitle, objectives)
             if obj.text and obj.text ~= "" then
                 local oLower = string_lower(obj.text)
                 for lineLower, data in pairs(bagQuestItemsCache) do
-                    if (data.name and oLower:find(string_lower(data.name), 1, true)) or oLower:find(lineLower, 1, true) then
+                    if (data.nameLower and oLower:find(data.nameLower, 1, true)) or oLower:find(lineLower, 1, true) then
                         return data
                     end
                 end

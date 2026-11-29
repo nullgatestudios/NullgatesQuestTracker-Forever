@@ -109,6 +109,7 @@ ns.RegisterLanguagePack("koKR", "한국어", {
     ["Shared quest with party."] = "파티에 퀘스트를 공유했습니다.",
     ["Turn-In"] = "완료 보고",
     ["No map coordinates found for %s."] = "%s의 지도 좌표를 찾을 수 없습니다.",
+    ["The game blocked auto-share; share quests with the tracker's Share button instead."] = "게임이 자동 공유를 차단했습니다. 추적기의 공유 버튼으로 퀘스트를 공유하세요.",
     ["Waypoint"] = "경유지",
     ["Waypoint (%.1f, %.1f)"] = "경유지 (%.1f, %.1f)",
     ["No custom waypoints are currently set."] = "설정된 사용자 경유지가 없습니다.",

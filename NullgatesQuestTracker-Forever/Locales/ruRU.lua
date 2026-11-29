@@ -109,6 +109,7 @@ ns.RegisterLanguagePack("ruRU", "Русский", {
     ["Shared quest with party."] = "Задание отправлено группе.",
     ["Turn-In"] = "Сдача",
     ["No map coordinates found for %s."] = "Координаты для %s не найдены.",
+    ["The game blocked auto-share; share quests with the tracker's Share button instead."] = "Игра заблокировала автоматическую передачу; делитесь заданиями кнопкой «Поделиться» в трекере.",
     ["Waypoint"] = "Точка маршрута",
     ["Waypoint (%.1f, %.1f)"] = "Точка маршрута (%.1f, %.1f)",
     ["No custom waypoints are currently set."] = "Своих точек маршрута нет.",
