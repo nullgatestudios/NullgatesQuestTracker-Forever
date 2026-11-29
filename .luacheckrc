@@ -38,6 +38,7 @@ globals = {
     "DropDownList2",
     "SLASH_NULLGATEQUESTTRACKER1",
     "SLASH_NULLGATETRACKERHIDE1",
+    "NullgateReport",  -- shared report window (NullgateReport.lua)
 }
 
 -- WoW API & FrameXML globals the addon reads
@@ -54,6 +55,9 @@ read_globals = {
 
     -- Libraries
     "LibStub",
+
+    -- Client info
+    "GetBuildInfo",
 
     -- C_* namespaces
     "C_AddOns", "C_ChatInfo", "C_Container", "C_GossipInfo", "C_Item", "C_Map", "C_MerchantFrame",
