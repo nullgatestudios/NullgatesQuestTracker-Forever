@@ -2815,18 +2815,6 @@ function StandaloneTracker:UpdateTracker(skippable)
     if not content or not ns.db then return end
 
     local db = ns.db
-    if not self.activeBlocks then
-        self.activeBlocks = {}
-    else
-        wipe(self.activeBlocks)
-    end
-    wipe(timerBlocks)
-
-    for _, fs in ipairs(objectiveStrings) do fs:Hide() end
-    for _, fs in ipairs(partyStrings) do fs:Hide() end
-    for _, btn in ipairs(shareButtons) do btn:Hide() end
-    for _, blk in ipairs(questBlocks) do blk:Hide() end
-    for _, zh in ipairs(zoneHeaders) do zh:Hide() end
 
     -- Keep the active quest while it is in the quest log, even if a filter hides it
     if ns.activeQuestID and not API.IsQuestInLog(ns.activeQuestID) then
@@ -2858,6 +2846,20 @@ function StandaloneTracker:UpdateTracker(skippable)
         return
     end
     lastSignature = signature
+
+    -- Only now, once a redraw is certain: a skipped redraw keeps what is on screen
+    if not self.activeBlocks then
+        self.activeBlocks = {}
+    else
+        wipe(self.activeBlocks)
+    end
+    wipe(timerBlocks)
+
+    for _, fs in ipairs(objectiveStrings) do fs:Hide() end
+    for _, fs in ipairs(partyStrings) do fs:Hide() end
+    for _, btn in ipairs(shareButtons) do btn:Hide() end
+    for _, blk in ipairs(questBlocks) do blk:Hide() end
+    for _, zh in ipairs(zoneHeaders) do zh:Hide() end
 
     -- Test button host: the first quest without its own item, so the two never share a row
     self.previewHostID = nil
