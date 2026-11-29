@@ -3,9 +3,6 @@ local addonName, ns = ...
 -- Localized Lua & WoW API bindings for performance
 local CreateFrame = CreateFrame
 local IsShiftKeyDown = IsShiftKeyDown
-local IsInGroup = IsInGroup
-
-local API = ns.API
 
 local QuestAutomationModule = {}
 ns.QuestAutomationModule = QuestAutomationModule
@@ -32,49 +29,8 @@ end
 -- Quest Automation Handlers
 -- ===========================================================================
 
--- Sharing a quest (QuestLogPushQuest) only works during a mouse click or key press; from a
--- timer or an event the game blocks it. Accepted quests wait here and are shared on the next
--- click in the game world.
-local pendingShares = {}
-local shareBlocked = false
-local shareHooked = false
-
-local function FlushPendingShares()
-    if not next(pendingShares) then return end
-    if shareBlocked or not (IsInGroup and IsInGroup()) then
-        wipe(pendingShares)
-        return
-    end
-    for questID in pairs(pendingShares) do
-        pendingShares[questID] = nil
-        if API.IsQuestInLog(questID) and API.IsQuestPushable(questID) then
-            API.ShareQuest(questID)
-        end
-    end
-end
-
-local function OnQuestAccepted(questID)
-    local cfg = GetConfig()
-    if not cfg.autoShare or IsBypassed(cfg) or not questID or shareBlocked then return end
-    if not (IsInGroup and IsInGroup()) then return end
-
-    pendingShares[questID] = true
-    if not shareHooked and WorldFrame and WorldFrame.HookScript then
-        shareHooked = true
-        WorldFrame:HookScript("OnMouseDown", FlushPendingShares)
-    end
-end
-
--- If the game still refuses the share, stop trying for this session instead of repeating the error
-local function OnActionBlocked(blockedAddon, func)
-    if blockedAddon ~= addonName or not (func and tostring(func):find("QuestLogPushQuest", 1, true)) then return end
-    if shareBlocked then return end
-    shareBlocked = true
-    wipe(pendingShares)
-    if ns.Print then
-        ns.Print(ns.L["The game blocked auto-share; share quests with the tracker's Share button instead."])
-    end
-end
+-- Quests are not auto-shared: Forever makes QuestLogPushQuest a protected function, so the
+-- game blocks it from addon code. The tracker's Share button is the only way to share.
 
 local function OnQuestDetail()
     local cfg = GetConfig()
@@ -145,16 +101,11 @@ end
 -- ===========================================================================
 
 local handlers = {
-    QUEST_ACCEPTED = function(arg1, arg2)
-        -- Modern clients pass questID; older clients pass (questLogIndex, questID)
-        OnQuestAccepted(arg2 or arg1)
-    end,
     QUEST_DETAIL = OnQuestDetail,
     QUEST_PROGRESS = OnQuestProgress,
     QUEST_COMPLETE = OnQuestComplete,
     GOSSIP_SHOW = OnGossipShow,
     QUEST_GREETING = OnQuestGreeting,
-    ADDON_ACTION_BLOCKED = OnActionBlocked,
 }
 
 local function OnEvent(_, event, ...)

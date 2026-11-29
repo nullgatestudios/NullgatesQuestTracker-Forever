@@ -8,6 +8,10 @@ All notable changes to **Nullgate's Quest Tracker - Forever** (formerly **Bleakf
 
 - **Fewer stutters while questing.** The game sends quest log updates far more often than your quests change. The tracker used to redraw every quest on each one; now it redraws only when something it shows has changed (a quest, an objective, the active quest, your quest count or the tracker's width).
 
+### Removed
+
+- **Auto-Share Quests.** WoW Forever doesn't allow addons to share quests automatically: the game blocks it and shows an "action blocked" error, even when it waits for a click as 1.3.10 tried. The option is gone from the settings and the welcome guide. Share a quest with the **Share** button on the tracker, or from the game's quest log.
+
 ## [1.3.10] - 2026-11-29
 
 ### Fixed

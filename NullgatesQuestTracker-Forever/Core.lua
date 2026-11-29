@@ -585,7 +585,6 @@ ns.defaultDB = {
             autoAcceptNPC = false,
             autoAcceptShared = false,
             autoTurnIn = false,
-            autoShare = false,
             shiftBypass = true,
         },
 

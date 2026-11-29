@@ -18,7 +18,7 @@ It needs **no other addons** to run. Everything it uses is included.
 *   **Quest Item Buttons**: Usable quest items (flares, totems, seeds, containment devices) appear next to their quest with cooldowns and stack counts. Bind a key to use the top quest's item.
 *   **Wayfinder Navigation**: A floating 3D or 2D arrow points to your active objective or a custom `/way` waypoint. It shows the distance, an arrival estimate and pins on the world map.
 *   **XP & Location DataBars**: An experience bar that previews the XP waiting in your completed quests, a location bar with coordinates, and a countdown bar for timed quests.
-*   **Quest Automation**: Optional auto-accept, auto turn-in (it stops when you need to pick a reward), auto-share with your party, fast auto loot, junk selling and auto repair. Hold **Shift** to skip any of it.
+*   **Quest Automation**: Optional auto-accept, auto turn-in (it stops when you need to pick a reward), fast auto loot, junk selling and auto repair. Hold **Shift** to skip any of it.
 *   **New-in-Forever Markers**: Quests that were not in original Classic get a small infinity marker and a "New in WoW Forever" tooltip line. The list comes straight from the game clients' own quest data, with no other addon needed.
 *   **Quiet by Default**: The tracker never writes to your chat unless you turn on **Debug & Chat Output**. Short confirmations appear briefly at the top of the screen instead.
 *   **Profiles**: Create, copy, reset and switch between setting profiles.
@@ -81,7 +81,6 @@ Every header button can be hidden in the settings.
 
 *   **Auto-Accept**: Separate options for NPC quests and quests shared by your party.
 *   **Auto Turn-In**: Hands in quests with no reward choice or a single one. If you must choose a reward, it waits for you.
-*   **Auto-Share**: Shares newly accepted quests with your group.
 *   **Fast Auto Loot**: Speeds up looting whenever the game's own auto loot is active.
 *   **Merchant Helpers**: Sells grey junk and repairs gear, using guild funds if you like.
 *   **Party Announcements**: Optional messages when you finish quests or objectives.

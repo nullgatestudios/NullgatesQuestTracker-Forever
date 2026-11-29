@@ -4717,17 +4717,6 @@ local function BuildAutomationTab(content, syncList)
     )
     table.insert(syncList, cbShiftBypass)
 
-    local cbAutoShare = CreateStyledCheckbox(content, "Auto-Share Quests with Party",
-        "Automatically shares newly accepted quests with your party or raid members.",
-        function() return db.questAutomation and db.questAutomation.autoShare == true end,
-        function(v)
-            db.questAutomation = db.questAutomation or {}
-            db.questAutomation.autoShare = v
-            if db.social then db.social.autoShare = v end
-        end
-    )
-    table.insert(syncList, cbAutoShare)
-
     local h2 = CreateSectionHeader(content, "MERCHANT & SOCIAL QOL", 12, 0)
     local cbSellJunk = CreateStyledCheckbox(content, "Auto-Sell Grey Junk Items at Vendors",
         "Automatically sells all low-quality grey items when opening vendor merchant frames.",
@@ -4808,9 +4797,7 @@ local function BuildAutomationTab(content, syncList)
             cbAutoTurnIn.Text:SetWidth(colWidth - 32)
             y = y - 34
 
-            cbAutoShare:SetPoint("TOPLEFT", content, "TOPLEFT", col1X, y)
-            cbAutoShare.Text:SetWidth(colWidth - 32)
-            cbShiftBypass:SetPoint("TOPLEFT", content, "TOPLEFT", col2X, y)
+            cbShiftBypass:SetPoint("TOPLEFT", content, "TOPLEFT", col1X, y)
             cbShiftBypass.Text:SetWidth(colWidth - 32)
             y = y - 40
 
@@ -4855,9 +4842,6 @@ local function BuildAutomationTab(content, syncList)
             y = y - 32
             cbAutoTurnIn:SetPoint("TOPLEFT", content, "TOPLEFT", col1X, y)
             cbAutoTurnIn.Text:SetWidth(colWidth - 32)
-            y = y - 32
-            cbAutoShare:SetPoint("TOPLEFT", content, "TOPLEFT", col1X, y)
-            cbAutoShare.Text:SetWidth(colWidth - 32)
             y = y - 32
             cbShiftBypass:SetPoint("TOPLEFT", content, "TOPLEFT", col1X, y)
             cbShiftBypass.Text:SetWidth(colWidth - 32)

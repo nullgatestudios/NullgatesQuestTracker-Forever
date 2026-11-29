@@ -120,7 +120,6 @@ local STEPS = {
             DBToggle("questAutomation", "autoAcceptNPC", "Auto Accept NPC Quests", "Automatically accept available quests when speaking with quest-givers."),
             DBToggle("questAutomation", "autoAcceptShared", "Auto Accept Shared Quests", "Automatically accept quests shared by party or raid members."),
             DBToggle("questAutomation", "autoTurnIn", "Auto Turn-In Quests (1 or Less Choice)", "Automatically complete and turn in quests offering 1 or 0 reward choices. Multi-choice rewards remain open for manual selection."),
-            DBToggle("questAutomation", "autoShare", "Auto-Share Quests", "Automatically share newly accepted quests with your party when grouped."),
             DBToggleDefaultOn("questAutomation", "shiftBypass", "Shift-Key Bypass", "Hold Shift while talking to an NPC to temporarily pause all automated accepting and turning in."),
         },
     },

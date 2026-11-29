@@ -109,7 +109,6 @@ ns.RegisterLanguagePack("itIT", "Italiano", {
     ["Shared quest with party."] = "Missione condivisa con il gruppo.",
     ["Turn-In"] = "Consegna",
     ["No map coordinates found for %s."] = "Nessuna coordinata trovata per %s.",
-    ["The game blocked auto-share; share quests with the tracker's Share button instead."] = "Il gioco ha bloccato la condivisione automatica; condividi le missioni con il pulsante Condividi del tracker.",
     ["Waypoint"] = "Punto di passaggio",
     ["Waypoint (%.1f, %.1f)"] = "Punto di passaggio (%.1f, %.1f)",
     ["No custom waypoints are currently set."] = "Nessun punto di passaggio personalizzato impostato.",
