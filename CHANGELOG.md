@@ -2,6 +2,12 @@
 
 All notable changes to **Nullgate's Quest Tracker - Forever** (formerly **Bleakfiber's Quest Tracker - Forever**) are documented below.
 
+## [1.3.11] - 2026-11-29
+
+### Fixed
+
+- **Fewer stutters while questing.** The game sends quest log updates far more often than your quests change. The tracker used to redraw every quest on each one; now it redraws only when something it shows has changed (a quest, an objective, the active quest, your quest count or the tracker's width).
+
 ## [1.3.10] - 2026-11-29
 
 ### Fixed

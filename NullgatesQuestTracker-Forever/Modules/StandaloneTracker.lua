@@ -2785,7 +2785,32 @@ local function StyleZoneHeader(zh, hCfg, zhColor, zhTextColor, isZoneCollapsed)
     title:SetPoint("RIGHT", zh, "RIGHT", -6, 0)
 end
 
-function StandaloneTracker:UpdateTracker()
+-- What a redraw shows, as one string: when a quest event leaves it unchanged the redraw is skipped
+-- (laying out every quest's text is the expensive part, and QUEST_LOG_UPDATE fires often)
+local signatureParts = {}
+local lastSignature = nil
+local function TrackerSignature(trackedQuests, width)
+    local parts, n = signatureParts, 0
+    n = n + 1; parts[n] = tostring(ns.activeQuestID)
+    n = n + 1; parts[n] = tostring(width)
+    n = n + 1; parts[n] = tostring((select(2, API.CountQuests())))
+    for _, q in ipairs(trackedQuests) do
+        n = n + 1
+        parts[n] = string_format("%s|%s|%s|%s|%s|%s|%s|%s", tostring(q.questID), q.title or "", tostring(q.level),
+            q.isComplete and 1 or 0, q.isFailed and 1 or 0, q.zone or "", tostring(q.itemID), tostring(q.numItems))
+        if q.objectives then
+            for _, obj in ipairs(q.objectives) do
+                n = n + 1
+                parts[n] = (obj.finished and "+" or "-") .. (obj.text or "")
+            end
+        end
+    end
+    for i = n + 1, #parts do parts[i] = nil end
+    return table.concat(parts, "~", 1, n)
+end
+
+-- skippable: called for a quest event; settings, layout and clicks always redraw
+function StandaloneTracker:UpdateTracker(skippable)
     local content = ns.Tracker and ns.Tracker:GetContentFrame()
     if not content or not ns.db then return end
 
@@ -2828,6 +2853,11 @@ function StandaloneTracker:UpdateTracker()
     end
 
     local trackedQuests = self:GetTrackedQuests()
+    local signature = TrackerSignature(trackedQuests, content:GetWidth())
+    if skippable and signature == lastSignature and not ns.hasActiveQuestTimer and not self.itemPreview then
+        return
+    end
+    lastSignature = signature
 
     -- Test button host: the first quest without its own item, so the two never share a row
     self.previewHostID = nil
@@ -2964,17 +2994,21 @@ end
 
 -- Throttled Tracker Redraw Engine (coalesces bursts of quest/bag events into one redraw)
 local updateScheduled = false
+local updateForced = false
 local function RunScheduledUpdate()
-    updateScheduled = false
-    StandaloneTracker:UpdateTracker()
+    local skippable = not updateForced
+    updateScheduled, updateForced = false, false
+    StandaloneTracker:UpdateTracker(skippable)
 end
 
-function StandaloneTracker:RequestUpdate(immediate)
+-- fromQuestEvent: the redraw may be skipped when the quests look the same as last time
+function StandaloneTracker:RequestUpdate(immediate, fromQuestEvent)
     if immediate then
-        updateScheduled = false
+        updateScheduled, updateForced = false, false
         self:UpdateTracker()
         return
     end
+    if not fromQuestEvent then updateForced = true end
     if updateScheduled then return end
     updateScheduled = true
     C_Timer.After(0.04, RunScheduledUpdate)
@@ -3157,7 +3191,7 @@ function StandaloneTracker:Initialize()
                 ns.dbObject.global.questItemNames[arg1] = nil
             end
         end
-        StandaloneTracker:RequestUpdate()
+        StandaloneTracker:RequestUpdate(false, true)
     end)
 
     ns:RegisterCallback("QUEST_DATA_CHANGED", function()
